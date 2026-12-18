@@ -98,10 +98,10 @@ local cfg = {
     autoUnlockDish      = false,
     autoBuyStaff        = false,
     walkSpeedEnabled    = false,
-    walkSpeedValue      = 18,
+    walkSpeedValue      = 14,
     antiAfkEnabled      = true,
-    serveDelay          = 6.0,
-    cookWait            = 6.0,
+    serveDelay          = 10.0,
+    cookWait            = 10.0,
     webhookUrl          = "",
     webhookEnabled      = false,
 }
@@ -755,21 +755,21 @@ local SecTiming = Tabs.Farm:AddSection("Pengaturan Delay")
 
 SecTiming:AddDropdown("cookWaitDrop", {
     Title       = "Waktu Tunggu Masak",
-    Values      = { "6.0s (Semua Misi)" },
+    Values      = { "10.0s (Semua Misi)" },
     Multi       = false,
     Default     = 1,
     Callback    = function(val)
-        cfg.cookWait = 6.0
+        cfg.cookWait = 10.0
     end
 })
 
 SecTiming:AddDropdown("serveDelayDrop", {
     Title       = "Waktu Tunggu Antar Misi",
-    Values      = { "6.0s (Semua Misi)" },
+    Values      = { "10.0s (Semua Misi)" },
     Multi       = false,
     Default     = 1,
     Callback    = function(val)
-        cfg.serveDelay = 6.0
+        cfg.serveDelay = 10.0
     end
 })
 
@@ -938,7 +938,7 @@ SecPlayer:AddToggle("walkSpeedEnabled", {
     Callback    = function(val)
         cfg.walkSpeedEnabled = val
         local hum = getHumanoid()
-        if hum then hum.WalkSpeed = val and cfg.walkSpeedValue or 16 end
+        if hum then hum.WalkSpeed = val and cfg.walkSpeedValue or 15 end
     end
 })
 
@@ -946,9 +946,9 @@ SecPlayer:AddDropdown("walkSpeedDrop", {
     Title       = "Kecepatan Jalan",
     Values      = { "16 (Normal)", "24", "32", "50", "80", "120", "150 (Max)" },
     Multi       = false,
-    Default     = 3,
+    Default     = 1,
     Callback    = function(val)
-        local num = tonumber(val:match("^(%d+)")) or 32
+        local num = tonumber(val:match("^(%d+)")) or 16
         cfg.walkSpeedValue = num
         if cfg.walkSpeedEnabled then
             local hum = getHumanoid()
@@ -1014,7 +1014,7 @@ local upgradeTimer = 0
 local statsTimer   = 0
 
 RunService.Heartbeat:Connect(function(dt)
-    if isBusy and (os.clock() - busyStartTime) > 6.0 then
+    if isBusy and (os.clock() - busyStartTime) > 10.0 then
         isBusy = false
     end
 
@@ -1043,7 +1043,7 @@ RunService.Heartbeat:Connect(function(dt)
 
     if cfg.autoQuestEnabled then
         questTimer = questTimer + dt
-        if questTimer >= 6.0 then
+        if questTimer >= 10.0 then
             questTimer = 0
             task.spawn(function() pcall(processAutoQuest) end)
         end
